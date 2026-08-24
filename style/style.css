@@ -1,0 +1,279 @@
+
+/* Root start */
+
+:root {
+    --MR: 'Montserrat Regular';
+    --MSB: 'Montserrat SemiBold';
+    --MBI: 'Montserrat BoldItalic';
+    --MB: 'Montserrat Black';
+    --TBI: 'Trebuchet BoldItalic';
+    --TB: 'Trebuchet Bold';
+    --body: #ffffff;
+    --text: #323232;
+    --dots: #828282;
+    --dots-active: #7177F1;
+    --purple: #7177F1;
+}
+
+body {
+    background: var(--body);
+    color: var(--text);
+    font-family: var(--MR);
+}
+
+h1,
+h2,
+p,
+ul,
+li
+{
+    margin: 0;
+}
+
+.logo::before {
+    content: url('../images/svg/logo-light.svg');
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.all-btns {
+    background: var(--purple);
+    color: white !important;
+    padding: 10px;
+    box-shadow: 0 0 5px 1px rgba(113, 119, 241, 0.5);
+    border-radius: 8px;
+    max-width: max-content;
+}
+
+.title {
+    color: var(--purple);
+    font-size: 40px;
+    line-height: 49px;
+    font-family: var(--MSB);
+    text-align: center;
+    text-transform: capitalize;
+    margin-bottom: 30px;
+}
+
+/* Root end */
+
+/* Header start */
+
+.header-nav {
+    padding: 20px 0;
+    position: relative;
+}
+
+.header-nav::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 50px;
+    left: 12%;
+    width: 3vw;
+    height: 3vw;
+    z-index: -2;
+    animation: rotate 2s alternate infinite;
+    border: 0.2vw solid var(--purple);
+    border-radius: 50%;
+}
+
+.header-nav::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 50px;
+    right: 10%;
+    width: 4vw;
+    height: 4vw;
+    z-index: -2;
+    animation: rotate 2s alternate infinite;
+    border: 0.2vw solid var(--purple);
+}
+
+.header-nav__list {
+    gap: 30px;
+}
+
+.header-nav__link {
+    font-size: 24px;
+    line-height: 28px;
+    color: var(--purple);
+    text-transform: capitalize;
+}
+
+.header-nav__link:hover {
+    color: var(--purple);
+}
+
+.header-nav__phone {
+    font-size: 25px;
+}
+
+.header-content__burger {
+    color: red;
+    font-size: 40px;
+}
+
+.header-content__text {
+    font-size: 24px;
+    line-height: 22px;
+    text-transform: capitalize;
+    font-family: var(--MSB);
+    color: #EBEBEB;
+}
+
+.header-content__title {
+    font-family: var(--MSB);
+    color: var(--purple);
+    font-size: 40px;
+    line-height: 50px;
+    text-transform: capitalize;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.header-content__btn{
+    display: block;
+    text-align: center;
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto 50px auto;
+}
+
+.header-technology__item:first-of-type .header-technology__icon {
+    color: #E44F26;
+}
+
+.header-technology__item:nth-of-type(2) .header-technology__icon {
+    color: #1572B6;
+}
+
+.header-technology__item:last-of-type .header-technology__icon {
+    color: #790FF1;
+}
+
+.header-carousel__img {
+    max-height: 500px;
+}
+
+.header-indicators {
+    position: static;
+    margin: 50px 0 0 0;
+    gap: 30px;
+}
+
+.header-indicators__btn {
+    width: 15px !important;
+    height: 15px !important;
+    border-radius: 50%;
+    background: var(--dots);
+    border: none !important;
+}
+.header-indicators__btn.active {
+    background: var(--dots-active);
+    width: 15px !important;
+    height: 15px !important;
+}
+
+.header-technology__title {
+    font-size: 20px;
+    line-height: 24px;
+    text-transform: uppercase;
+    font-family: var(--MB);
+    color: var(--purple);
+}
+
+.header-content{
+    position: relative;
+}
+
+.header-content:before{
+    content: "";
+    display: block;
+    z-index: -2;
+    position: absolute;
+    top: 100px;
+    left: 3%;
+    border: 0.2vw solid var(--purple);
+    width: 4vw;
+    height: 4vw;
+    animation: rotate 2s alternate infinite;
+}
+
+.header-content:after{
+    content: "";
+    display: block;
+    z-index: -2;
+    position: absolute;
+    top: 400px;
+    right:  14%;
+    border: 0.2vw solid var(--purple);
+    width: 4vw;
+    height: 4vw;
+    animation: rotate 2s alternate infinite;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Header end */
+
+
+
+
+
+
+
+
+
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg) scale(1.3);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --body: #151437;
+        --text: #ffffff;
+        --dots: #EBEBEB;
+    }
+    .logo::before {
+        content: url('../images/svg/logo-dark.svg');
+    }
+}
+
+
+@media (max-width: 450px) {
+    .header-content__title {
+        font-size: 24px;
+    }
+
+    .logo {
+        max-width: 150px;
+        width: 100%;
+    }
+}
